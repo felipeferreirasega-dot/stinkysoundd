@@ -64,9 +64,9 @@ void StinkyProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
     sr = sampleRate;
     chans[0].prepare (sr, 1234);
     chans[1].prepare (sr, 5678);
-    inSm.reset (sr, 0.02);  inSm.setCurrentAndTarget (juce::Decibels::decibelsToGain (pInput->load()));
-    outSm.reset (sr, 0.02); outSm.setCurrentAndTarget (juce::Decibels::decibelsToGain (pOutput->load()));
-    blendSm.reset (sr, 0.02); blendSm.setCurrentAndTarget (pBlend->load() * 0.01f);
+        inSm.reset (sr, 0.02);  inSm.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (pInput->load()));
+    outSm.reset (sr, 0.02); outSm.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (pOutput->load()));
+    blendSm.reset (sr, 0.02); blendSm.setCurrentAndTargetValue (pBlend->load() * 0.01f);
     inG.assign ((size_t) samplesPerBlock, 1.f);
     outG = blendV = inG;
     setLatencySamples (0);
